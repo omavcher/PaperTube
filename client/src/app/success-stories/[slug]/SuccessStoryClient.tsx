@@ -199,6 +199,40 @@ export default function SuccessStoryClient({ story }: { story: StoryDetail }) {
                 </div>
               </motion.section>
             ))}
+
+            {/* High-Intent Product Bridge CTA inside Story */}
+            <div className="mt-10 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#121218] via-[#150f12] to-[#0d0d12] border border-red-500/20 shadow-xl space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[10px] font-black uppercase tracking-widest text-red-400">
+                <Zap size={11} />
+                <span>Study Like Top Rankers</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black text-white leading-snug">
+                Turn 3-Hour GATE & Engineering Lectures Into Structured Revision Notes
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                Extract formulas, timestamps, active-recall quizzes, and concise cheat sheets from any YouTube playlist in seconds using Paperxify.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <Link
+                  href="/youtube-to-notes"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-lg shadow-red-600/20 transition-all"
+                >
+                  <span>Convert YouTube Lecture · Free</span>
+                </Link>
+                <Link
+                  href="/youtube-to-quiz"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-neutral-200 text-xs font-semibold transition-all"
+                >
+                  <span>Try AI Quiz Generator</span>
+                </Link>
+                <Link
+                  href="/notes"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-neutral-300 text-xs font-semibold transition-all"
+                >
+                  <span>Browse Sample Notes</span>
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Sidebar Stats */}
@@ -233,10 +267,13 @@ export default function SuccessStoryClient({ story }: { story: StoryDetail }) {
                 </div>
               </div>
 
-              <Link href="/">
+              <Link href="/youtube-to-notes">
                 <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase italic tracking-widest text-[10px] py-6 rounded-xl mt-4 transition-all active:scale-95 shadow-lg shadow-red-900/20">
-                  Start Your Journey
+                  Convert Lectures to Notes · Free
                 </Button>
+              </Link>
+              <Link href="/pricing" className="block text-center text-[11px] font-semibold text-neutral-400 hover:text-white transition-colors pt-1">
+                Compare Free vs Pro Scholar Plans →
               </Link>
 
               <div className="hidden lg:flex justify-center mt-6 w-full">

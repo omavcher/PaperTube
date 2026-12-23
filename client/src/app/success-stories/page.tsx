@@ -23,16 +23,16 @@ interface ApiResponse {
 // --- 2. Server-Side Fetch ---
 async function getSuccessStories(): Promise<Story[]> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
-    
-    // Using 'no-store' ensures we get fresh stories every time. 
-    // Use 'force-cache' if these stories rarely change.
-    const res = await fetch(`${baseUrl}/api/general/story/all`, {
-      cache: "no-store", 
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:5000";
+    const endpoint = baseUrl.endsWith("/api")
+      ? `${baseUrl}/general/story/all`
+      : `${baseUrl}/api/general/story/all`;
+
+    const res = await fetch(endpoint, {
+      cache: "no-store",
     });
 
     if (!res.ok) {
-      console.error(`Error fetching stories: ${res.status}`);
       return [];
     }
 
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://paperxify.com/og-success.jpg", // Add a real image URL
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Paperxify Success Stories",

@@ -45,9 +45,12 @@ export default function NoteGPTAlternativePage() {
             NoteGPT limits you with simple bullet-point summaries. Discover why students are switching to Paperxify for textbook-quality structured notes, flashcard generation, and rich visual layouts.
           </p>
           
-          <div className="pt-4 flex justify-center">
-            <Link href="/" className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black font-bold uppercase tracking-wider text-xs rounded-xl hover:bg-neutral-200 transition-all active:scale-95 shadow-xl shadow-white/5">
-              Get Started for Free <Zap size={14} className="fill-black" />
+          <div className="pt-4 flex flex-wrap justify-center gap-3">
+            <Link href="/youtube-to-notes" className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black font-bold uppercase tracking-wider text-xs rounded-xl hover:bg-neutral-200 transition-all active:scale-95 shadow-xl shadow-white/5">
+              Try YouTube to Notes Free <Zap size={14} className="fill-black" />
+            </Link>
+            <Link href="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 bg-neutral-900 border border-white/10 text-white font-bold uppercase tracking-wider text-xs rounded-xl hover:bg-neutral-800 transition-all">
+              Compare Plans
             </Link>
           </div>
         </div>
@@ -71,12 +74,12 @@ export default function NoteGPTAlternativePage() {
                 <tbody className="divide-y divide-white/5 text-sm">
                   <tr>
                     <td className="p-5 font-medium text-neutral-300">Monthly Pricing</td>
-                    <td className="p-5 font-bold text-green-400 bg-red-950/10">$9 / month (Pro)</td>
+                    <td className="p-5 font-bold text-green-400 bg-red-950/10">$9.99 / month (Pro)</td>
                     <td className="p-5 text-neutral-400">$9.99 / month (Standard)</td>
                   </tr>
                   <tr>
                     <td className="p-5 font-medium text-neutral-300">Max Video Duration</td>
-                    <td className="p-5 font-bold text-green-400 bg-red-950/10">Up to 12 Hours (Power)</td>
+                    <td className="p-5 font-bold text-green-400 bg-red-950/10">Up to 8 Hours (Power)</td>
                     <td className="p-5 text-neutral-400">Strictly Limited</td>
                   </tr>
                   <tr>
@@ -133,7 +136,7 @@ export default function NoteGPTAlternativePage() {
             </div>
             <h3 className="text-lg font-bold text-white">Full Syllabus Coverage</h3>
             <p className="text-neutral-400 text-xs leading-relaxed">
-              With support for up to 12 hours of video input in our Power plan, you can turn complete crash courses, playlists, and study workshops into integrated checklists.
+              With support for up to 8 hours of video input in our Power plan, you can turn complete crash courses, playlists, and study workshops into integrated checklists.
             </p>
           </div>
 
@@ -155,7 +158,7 @@ export default function NoteGPTAlternativePage() {
           <p className="text-sm text-neutral-400">
             Paste a link and try it right now. No signup required for your first summary. Experience the modern interface.
           </p>
-          <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-bold uppercase tracking-wider text-xs rounded-xl hover:bg-neutral-200 transition-all">
+          <Link href="/youtube-to-notes" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-bold uppercase tracking-wider text-xs rounded-xl hover:bg-neutral-200 transition-all">
             Summarize Video Now <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>

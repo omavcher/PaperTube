@@ -27,18 +27,13 @@ interface ApiResponse {
 async function getBlogPosts(): Promise<BlogPost[]> {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:5000";
-    
-    // Check if your backend needs /api or not
-    const endpoint = `${baseUrl}/api/general/blog/all`; // Assuming /api prefix
+    const endpoint = baseUrl.endsWith("/api")
+      ? `${baseUrl}/general/blog/all`
+      : `${baseUrl}/api/general/blog/all`;
 
-    console.log(`🌐 [SEO FETCH] Blogs: ${endpoint}`);
-
-    // 'no-store' ensures fresh content on every request. 
-    // Use 'force-cache' or 'revalidate' if your blogs don't change often.
     const res = await fetch(endpoint, { cache: "no-store" });
 
     if (!res.ok) {
-      console.error(`❌ [SEO FETCH FAILED] ${res.status}`);
       return [];
     }
 
@@ -54,6 +49,9 @@ async function getBlogPosts(): Promise<BlogPost[]> {
 export const metadata: Metadata = {
   title: "Engineering Blog & Study Resources | Paperxify",
   description: "Read the latest tech news, exam preparation tips, success stories, and engineering guides. Curated for students and developers.",
+  alternates: {
+    canonical: "https://paperxify.com/blog",
+  },
   openGraph: {
     title: "Paperxify Engineering Blog",
     description: "Intelligence for Engineers: Study Tips, Tech News & More.",
@@ -62,7 +60,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://paperxify.com/og-blog.jpg", // Add a real OG image
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Paperxify Blog",

@@ -41,15 +41,15 @@ export default function YouTubeToNotesSeoPage({ region }: YouTubeToNotesSeoPageP
 
       {/* Main Content */}
       <main className="relative z-10 w-full max-w-full flex flex-col items-center overflow-x-hidden">
-        {/* H1 SEO Target Title */}
-        <h1 className="sr-only">{seoConfig.h1}</h1>
+        {/* SEO Context (single visible H1 lives inside YouTubeToNotesClient) */}
+        <p className="sr-only">{seoConfig.h1}</p>
 
         {/* Dynamic Client Form Component */}
         <YouTubeToNotesClient />
 
         {/* ─── Above-Fold Value Prop Strip ─── */}
         {/* Answers "why Paperxify" without scrolling — surfaces key differentiators */}
-        <div className="w-full border-t border-white/[0.04] bg-neutral-950/60 backdrop-blur-md hidden md:block">
+        <div className="w-full border-t border-white/[0.04] bg-neutral-950/60 backdrop-blur-md block">
           <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-center gap-6 md:gap-10">
             <div className="flex items-center gap-2.5 text-center">
               <span className="text-red-500 text-lg font-black">⚡</span>

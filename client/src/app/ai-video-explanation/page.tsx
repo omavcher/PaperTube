@@ -5,9 +5,12 @@ import Footer from "@/components/Footer";
 import { AIVideoExplanationStudio } from "@/components/narration/AIVideoExplanationStudio";
 
 export const metadata: Metadata = {
-  title: "AI Video Explanation Studio | Sarvam AI Bulbul V3 Voiceover | Paperxify",
+  title: "AI Video Explanation Studio | Sarvam AI Bulbul V3 Voiceover",
   description:
     "Generate production-ready educational video explanations from diagrams and images with synchronized Sarvam Bulbul V3 neural voiceover narration.",
+  alternates: {
+    canonical: "https://paperxify.com/ai-video-explanation",
+  },
   keywords: [
     "AI video explanation",
     "Sarvam AI Bulbul V3",

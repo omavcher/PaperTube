@@ -3,8 +3,6 @@ import { Providers } from "./providers";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import Script from "next/script";
-import { headers } from "next/headers";
-import { getHreflangs } from "@/lib/hreflang";
 import { generateOrganizationSchema } from "@/lib/schema-generators";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 
@@ -18,129 +16,81 @@ export const viewport: Viewport = {
   interactiveWidget: "resizes-content",
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "/";
+export const metadata: Metadata = {
+  metadataBase: new URL("https://paperxify.com"),
 
-  const hreflangs = getHreflangs(pathname);
-  const canonicalObj = hreflangs.find(h => h.rel === 'canonical');
-  const alternatesObj = hreflangs.filter(h => h.rel === 'alternate');
+  title: {
+    default: "YouTube to Notes AI & Free AI Study Suite | Paperxify",
+    template: "%s | Paperxify",
+  },
 
-  const languages: Record<string, string> = {};
-  alternatesObj.forEach(h => {
-    if (h.hrefLang) {
-      languages[h.hrefLang] = h.href;
-    }
-  });
+  description:
+    "Convert YouTube videos into structured study notes, PDFs, flashcards, quizzes, and slide decks in seconds. Free AI YouTube note taker & NoteGPT alternative.",
 
-  return {
-    metadataBase: new URL("https://paperxify.com"), 
-    
-    title: {
-      default: "Paperxify | YouTube to Notes AI & AI YouTube Note Taker",
-      template: "Paperxify | %s", 
-    },
-    
+  keywords: [
+    "ai notes maker",
+    "yt to ai notes",
+    "ai notes making",
+    "ai pdf generator",
+    "youtube ai notes generator",
+    "youtube to notes",
+    "youtube video to notes",
+    "youtube summarizer",
+    "youtube to notes ai",
+    "ai youtube note taker",
+    "youtube transcript to notes",
+    "turn youtube into notes",
+    "notegpt alternative",
+    "mindgrasp alternative",
+    "Paperxify",
+  ],
+
+  authors: [{ name: "Om Avcher", url: "https://paperxify.com/about" }],
+  creator: "Om Avcher",
+  publisher: "Paperxify",
+  category: "Education & Productivity",
+  applicationName: "Paperxify",
+
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://paperxify.com",
+    title: "YouTube to Notes AI & Free AI Study Suite | Paperxify",
     description:
-      "Paperxify is the ultimate YouTube to notes AI. Generate study notes, transcripts, and flashcards from YouTube videos instantly. The best free AI YouTube summarizer and NoteGPT alternative for students.",
-    
-    keywords: [
-      // PRIMARY TARGET KEYWORDS (high-priority missing variants added)
-      "ai notes maker",           // #1 missing — high commercial intent
-      "yt to ai notes",           // #2 missing — exact match query
-      "ai notes making",          // #3 missing — process-based query
-      "ai pdf generator",         // #4 missing — output-type query
-      "youtube ai notes generator", // #5 missing — tool-type query
-      "ai note maker from youtube",
-      "ai pdf notes generator",
-      "make notes with ai from youtube",
-      "youtube to ai study notes",
-      "ai notes generator free",
-      "convert yt video to notes ai",
-      "ai notes from youtube video",
-      "best ai notes maker for students",
-      "ai pdf from youtube",
-
-      // Primary / Core (Priority 1 & 2)
-      "youtube to notes", "youtube video to notes", "youtube summarizer", "youtube video summarizer",
-      "youtube to notes ai", "ai youtube note taker", "youtube video note taker", "ai notes from youtube",
-      "youtube notes generator", "ai youtube notes", "youtube transcript to notes", "turn youtube into notes",
-      "youtube summarizer ai", "ai video note taker", "video to notes ai", "youtube transcript generator",
-      "yt link to notes", "video to text ai", "youtube link to notes", "convert youtube to notes ai",
-      "study notes from youtube", "ai note taker youtube",
-
-      // Long-Tail & Use-Case
-      "how to convert youtube video to notes using ai", "free ai tool to take notes from youtube",
-      "youtube to notes ai free no signup", "best ai to summarize youtube videos for students",
-      "generate notes from youtube lecture ai", "ai youtube notes maker with timestamps",
-      "summarize youtube video into bullet points ai", "youtube to study notes for exam prep",
-      "paste youtube link get notes instantly", "ai that reads youtube videos and takes notes",
-      "turn youtube into study guide ai", "ai learning assistant video",
-
-      // Competitor Alternatives
-      "notegpt alternative", "mindgrasp alternative", "sites like mindgrasp for free",
-      "turbo ai notes alternative", "swiftnotes alternative free", "better than notegpt",
-      "notegpt vs mindgrasp vs paperxify", "studyfetch alternative free",
-
-      // Geo-Targeted
-      "youtube ai notes free tool", "best ai youtube summarizer",
-      "youtube to notes ai for students", "lecture summarizer ai",
-
-      "Paperxify"
+      "Turn any YouTube lecture into structured AI notes, PDFs, flashcards, and quizzes in seconds. Free NoteGPT alternative for students.",
+    siteName: "Paperxify",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Paperxify - YouTube to Notes AI & Study Suite",
+      },
     ],
-    
-    authors: [{ name: "Om Avcher", url: "https://paperxify.com/about" }],
-    creator: "Om Avcher",
-    publisher: "Paperxify",
-    category: "Education & Productivity",
-    applicationName: "Paperxify",
-    
-    openGraph: {
-      type: "website",
-      locale: "en-US",
-      url: "https://paperxify.com" + pathname,
-      title: "Paperxify | AI Notes Maker & YT Link to Notes Converter",
-      description:
-        "Paste a YT link to notes instantly. Best NoteGPT alternative for generating YouTube notes, study guides, and PDFs.",
-      siteName: "Paperxify",
-      images: [
-        {
-          url: "/og-image.jpg", 
-          width: 1200,
-          height: 630,
-          alt: "Paperxify - AI Notes Maker",
-        },
-      ],
-    },
-    
-    twitter: {
-      card: "summary_large_image",
-      title: "Paperxify | AI Notes Maker & YT Link to Notes Converter",
-      description:
-        "Transform any YouTube video into beautiful PDF notes instantly. Let AI summarize and extract concepts for you.",
-      images: ["/og-image.jpg"],
-      creator: "@omAvcher",
-    },
-    
-    robots: {
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "YouTube to Notes AI & Free AI Study Suite | Paperxify",
+    description:
+      "Transform any YouTube video into beautiful PDF study notes, quizzes, and flashcards instantly.",
+    images: ["/og-image.jpg"],
+    creator: "@omAvcher",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
       index: true,
       follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
-    
-    alternates: {
-      canonical: canonicalObj ? canonicalObj.href : "https://paperxify.com" + pathname,
-      languages,
-    }
-  };
-}
+  },
+};
 
 export default function RootLayout({
   children,
@@ -155,7 +105,7 @@ export default function RootLayout({
         "@id": "https://paperxify.com/#website",
         "url": "https://paperxify.com",
         "name": "Paperxify",
-        "description": "Convert YouTube Videos to Notes & PDF instantly.",
+        "description": "Convert YouTube Videos to Notes, Flashcards, Quizzes & PDF instantly.",
         "publisher": {
           "@id": "https://paperxify.com/#organization"
         },
@@ -163,7 +113,7 @@ export default function RootLayout({
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://paperxify.com/explore?q={search_term_string}"
+            "urlTemplate": "https://paperxify.com/notes?q={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }]
@@ -184,9 +134,10 @@ export default function RootLayout({
         "@type": "ItemList",
         "name": "Site Navigation",
         "itemListElement": [
-          { "@type": "SiteNavigationElement", "position": 1, "name": "Pricing", "url": "https://paperxify.com/pricing" },
-          { "@type": "SiteNavigationElement", "position": 2, "name": "About", "url": "https://paperxify.com/about" },
-          { "@type": "SiteNavigationElement", "position": 3, "name": "Contact", "url": "https://paperxify.com/contact" }
+          { "@type": "SiteNavigationElement", "position": 1, "name": "YouTube to Notes", "url": "https://paperxify.com/youtube-to-notes" },
+          { "@type": "SiteNavigationElement", "position": 2, "name": "Study Notes Library", "url": "https://paperxify.com/notes" },
+          { "@type": "SiteNavigationElement", "position": 3, "name": "AI Writer", "url": "https://paperxify.com/ai-writer" },
+          { "@type": "SiteNavigationElement", "position": 4, "name": "Pricing", "url": "https://paperxify.com/pricing" }
         ]
       }
     ]

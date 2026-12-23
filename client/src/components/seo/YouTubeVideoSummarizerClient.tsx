@@ -277,7 +277,7 @@ export default function YouTubeVideoSummarizerClient() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-red-500" />
               <p className="text-xs sm:text-sm font-bold text-neutral-200">
-                Trusted by <span className="text-white font-black">500,000+ students</span> turning long videos into study material they actually use
+                Trusted by <span className="text-white font-black">300,000+ students</span> turning long videos into study material they actually use
               </p>
             </div>
             <div className="hidden md:flex items-center gap-6 text-xs text-neutral-400 font-medium">

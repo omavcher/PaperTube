@@ -83,6 +83,9 @@ export async function generateMetadata(
   return {
     title: `${post.title} | Paperxify Blog`,
     description: post.subtitle || "Engineering insights and resources.",
+    alternates: {
+      canonical: `https://paperxify.com/blog/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.subtitle,

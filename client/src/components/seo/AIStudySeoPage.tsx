@@ -38,8 +38,8 @@ export default function AIStudySeoPage({ region, tool }: AIStudySeoPageProps) {
 
       {/* Main Content */}
       <main className="relative z-10 w-full flex flex-col items-center">
-        {/* H1 SEO Target Title */}
-        <h1 className="sr-only">{seoConfig.h1}</h1>
+        {/* SEO Context (single visible H1 lives inside AIStudyClient) */}
+        <p className="sr-only">{seoConfig.h1}</p>
 
         {/* Dynamic Client Form Component */}
         <Suspense fallback={<div className="min-h-[600px] flex items-center justify-center text-neutral-400">Loading study tool...</div>}>

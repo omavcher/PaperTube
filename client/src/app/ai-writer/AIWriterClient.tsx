@@ -533,7 +533,7 @@ export default function AIWriterClient({ initialTool }: { initialTool?: string }
       return;
     }
 
-    const premiumTools = ["ai-detector", "ai-humanizer", "plagiarism"];
+    const premiumTools = ["ai-detector", "ai-humanizer", "plagiarism", "essay-writer"];
     if (premiumTools.includes(selectedTool.id) && !hasPremiumAccess) {
       setPremiumFeatureName(`${selectedTool.label} Tool`);
       setShowPremiumModal(true);
@@ -1540,10 +1540,21 @@ ${res.data.result.llmFeedback.structure}
 
                   {/* TOOL CHIPS */}
                   <div className="px-4 sm:px-5 pb-4">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-600 mb-2.5">Select Tool</p>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-600">Select Tool</p>
+                      {!hasPremiumAccess && (
+                        <Link
+                          href="/pricing"
+                          className="text-[9px] font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors"
+                        >
+                          Unlock Full Suite with Pro →
+                        </Link>
+                      )}
+                    </div>
                     <div className="flex flex-wrap gap-1.5">
                       {WRITER_TOOLS.map(tool => {
                         const isActive = selectedTool.id === tool.id;
+                        const isProTool = ["ai-detector", "ai-humanizer", "plagiarism", "essay-writer"].includes(tool.id);
                         
                         // Build direct link URL containing current prompt, model, lang, tone
                         const params = new URLSearchParams();
@@ -1559,15 +1570,8 @@ ${res.data.result.llmFeedback.structure}
                             key={tool.id}
                             href={href}
                             onClick={(e) => {
-                              // Prevent full router transition, switch state instantly
+                              // Allow visitors to inspect tool UI/controls; gate runs cleanly on Generate
                               e.preventDefault();
-                              
-                              const premiumTools = ["ai-detector", "ai-humanizer", "plagiarism"];
-                              if (premiumTools.includes(tool.id) && !hasPremiumAccess) {
-                                setPremiumFeatureName(`${tool.label} Tool`);
-                                setShowPremiumModal(true);
-                                return;
-                              }
                               setSelectedTool(tool);
                             }}
                             className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all border whitespace-nowrap ${
@@ -1577,7 +1581,14 @@ ${res.data.result.llmFeedback.structure}
                             }`}
                           >
                             <tool.icon size={11} />
-                            {tool.label}
+                            <span>{tool.label}</span>
+                            {isProTool && !hasPremiumAccess && (
+                              <span className={`px-1 py-0.2 rounded text-[8px] font-black uppercase tracking-wider ${
+                                isActive ? "bg-amber-500/20 text-amber-700" : "bg-amber-500/15 text-amber-400"
+                              }`}>
+                                PRO
+                              </span>
+                            )}
                           </Link>
                         );
                       })}

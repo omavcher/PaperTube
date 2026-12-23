@@ -158,7 +158,7 @@ export function PremiumUpgradeModal({ isOpen, onClose, featureName }: PremiumUpg
     {
       id: "pro",
       name: "Pro Scholar",
-      price: "$9",
+      price: "$9.99",
       period: "/month",
       desc: "For students & power learners",
       color: "text-amber-400",
@@ -169,7 +169,7 @@ export function PremiumUpgradeModal({ isOpen, onClose, featureName }: PremiumUpg
     {
       id: "power",
       name: "Power Scholar",
-      price: "$19",
+      price: "$19.99",
       period: "/month",
       desc: "For heavy research & power output",
       color: "text-purple-400",

@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "AI PPT Presentation Workspace | Paperxify",
   description: "View, present, and export your AI-generated slide presentation deck.",
   keywords: ["ai ppt generator", "ai presentation maker", "presentation workspace"],
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AIPPTViewerPage({ params }: { params: Promise<{ slug: string }> }) {

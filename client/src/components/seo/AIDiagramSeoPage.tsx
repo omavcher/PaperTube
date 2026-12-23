@@ -49,9 +49,9 @@ export default function AIDiagramSeoPage({ region, format }: AIDiagramSeoPagePro
                 <Sparkles size={12} />
                 <span>{seoConfig.badge || "12-Type Visual Diagram Studio"}</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white uppercase">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white uppercase">
                 {seoConfig.h2} <span className="text-cyan-400 bg-clip-text bg-gradient-to-r from-cyan-500 to-emerald-400">{seoConfig.h2Accent}</span> {seoConfig.h2Rest}
-              </h1>
+              </h2>
               <p className="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">
                 {seoConfig.intro}
               </p>

@@ -315,8 +315,9 @@ export default function Footer() {
                 {openMobileSec === "company" && (
                   <ul className="py-2 space-y-2 text-xs pl-6 text-neutral-300">
                     <li><Link href="/about">About Us</Link></li>
+                    <li><Link href="/pricing">Pricing &amp; Plans</Link></li>
                     <li><Link href="/contact">Contact Us</Link></li>
-                    <li><Link href="/careers">Careers</Link></li>
+                    <li><Link href="/resources">Study Resources</Link></li>
                   </ul>
                 )}
               </div>
@@ -459,8 +460,8 @@ export default function Footer() {
                 <Users size={15} />
               </div>
               <div className="leading-tight">
-                <p className="text-xs font-semibold text-white">200K+ Scholars</p>
-                <p className="text-[10px] text-neutral-400">Across 120+ countries</p>
+                <p className="text-xs font-semibold text-white">300K+ Scholars</p>
+                <p className="text-[10px] text-neutral-400">Across 85+ countries</p>
               </div>
             </div>
 

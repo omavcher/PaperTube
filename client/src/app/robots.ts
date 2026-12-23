@@ -1,7 +1,19 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const commonDisallows = ['/admin/', '/profile/', '/note/', '/code-solution/', '/flashcards/', '/yt-practice-test/'];
+  const commonDisallows = [
+    '/admin/',
+    '/profile/',
+    '/workspace/',
+    '/agent/',
+    '/auth/',
+    '/payment/',
+    '/api/',
+    '/note/',
+    '/code-solution/',
+    '/flashcards/',
+    '/yt-practice-test/',
+  ];
   const userAgents = [
     // Search Engines
     'Googlebot',

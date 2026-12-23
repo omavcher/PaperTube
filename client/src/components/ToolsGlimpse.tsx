@@ -15,12 +15,12 @@ import { cn } from "@/lib/utils";
 
 const previewTools = [
   { 
-    id: "cgpa-calculator", 
-    title: "CGPA Calculator", 
-    desc: "Cumulative grade point logic & semester analytics.",
+    id: "syllabus-tracker", 
+    title: "Syllabus Tracker", 
+    desc: "Organize exam chapters, weights & completion progress.",
     icon: Calculator, 
     tag: "Academic",
-    href: "/tools/cgpa-calculator"
+    href: "/tools/syllabus-tracker"
   },
   { 
     id: "json-formatter", 

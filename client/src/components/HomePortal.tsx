@@ -1356,11 +1356,11 @@ function MobileHeroStudyShowcase({
           <span>Your Complete AI Study Partner</span>
         </div>
 
-        {/* Main Headline */}
-        <h1 className="text-[32px] sm:text-4xl font-extrabold tracking-tight text-white leading-[1.08]">
+        {/* Main Headline (mobile uses h2 so page retains a single semantic h1) */}
+        <h2 className="text-[32px] sm:text-4xl font-extrabold tracking-tight text-white leading-[1.08]">
           Turn YouTube Videos <br />
           into <span className="text-[#ef4444]">Smart Study Notes</span>
-        </h1>
+        </h2>
 
         {/* Supporting Subtitle */}
         <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed max-w-sm">

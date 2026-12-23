@@ -92,8 +92,8 @@ export default function YouTubeToNotesSubjectPage({ slug }: YouTubeToNotesSubjec
 
       {/* Main Content */}
       <main className="relative z-10 w-full flex flex-col items-center">
-        {/* H1 SEO Target Title */}
-        <h1 className="sr-only">{seoConfig.h1}</h1>
+        {/* Subject context (single visible H1 lives inside YouTubeToNotesClient) */}
+        <p className="sr-only">{seoConfig.h1}</p>
 
         {/* Dynamic Client Form Component */}
         <YouTubeToNotesClient />

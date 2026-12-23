@@ -39,7 +39,9 @@ interface ApiResponse {
 // --- 1. Server-Side Fetch ---
 async function getLeaderboardData(): Promise<LeaderboardUser[]> {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:5000";
-  const endpoint = `${baseUrl}/api/users/get-groble-leaderboard`;
+  const endpoint = baseUrl.endsWith("/api")
+    ? `${baseUrl}/users/get-groble-leaderboard`
+    : `${baseUrl}/api/users/get-groble-leaderboard`;
 
   try {
     // We pass a generic ID for the SEO/Public view
@@ -86,6 +88,9 @@ async function getLeaderboardData(): Promise<LeaderboardUser[]> {
 export const metadata: Metadata = {
   title: "Global Leaderboard | Top Engineering Students | Paperxify",
   description: "Check the top-ranking engineering students on Paperxify. Earn XP, unlock badges, and compete globally.",
+  alternates: {
+    canonical: "https://paperxify.com/leaderboard",
+  },
   openGraph: {
     title: "Paperxify Global Rankings",
     description: "Who is #1? Compete with thousands of students.",

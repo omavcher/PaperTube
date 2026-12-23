@@ -86,10 +86,10 @@ export default function EightifyAlternativeClient() {
         <div className="w-full border-y border-white/10 bg-neutral-950/80 backdrop-blur-md py-4 mb-20">
           <div className="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-center text-xs sm:text-sm font-bold text-neutral-300">
             <span className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-red-500" /> Trusted by 500,000+ students &amp; researchers
+              <ShieldCheck className="w-4 h-4 text-red-500" /> Trusted by 300,000+ students &amp; researchers
             </span>
             <span className="text-neutral-600 hidden sm:inline">•</span>
-            <span>Up to 12-Hour Video Support</span>
+            <span>Up to 8-Hour Video Support</span>
             <span className="text-neutral-600 hidden sm:inline">•</span>
             <span>Notes + Flashcards + Quiz in 1 Pass</span>
           </div>
@@ -124,7 +124,7 @@ export default function EightifyAlternativeClient() {
                   </tr>
                   <tr>
                     <td className="p-5 font-medium text-neutral-200">Max Video Duration</td>
-                    <td className="p-5 font-bold text-green-400 bg-red-950/10">Up to 12 Hours (Power)</td>
+                    <td className="p-5 font-bold text-green-400 bg-red-950/10">Up to 8 Hours (Power)</td>
                     <td className="p-5 text-neutral-400">Limited on long videos</td>
                   </tr>
                   <tr>

@@ -1,4 +1,4 @@
-﻿import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import SuccessStoryClient from "./SuccessStoryClient";
 
@@ -83,6 +83,9 @@ export async function generateMetadata(
   return {
     title: `${story.name}'s Success Story: ${story.exam} Rank ${story.rank}`,
     description: story.summary.slice(0, 160) + "...",
+    alternates: {
+      canonical: `https://paperxify.com/success-stories/${story.slug}`,
+    },
     openGraph: {
       title: `How ${story.name} Cracked ${story.exam} (AIR ${story.rank})`,
       description: story.heroTitle,

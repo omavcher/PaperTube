@@ -5,6 +5,9 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Engineering YouTube Notes AI | YouTube to Notes AI for Students",
   description: "Convert 3-hour engineering YouTube lectures into structured notes instantly. Paperxify is the best AI YouTube note taker and video summarizer for students.",
+  alternates: {
+    canonical: "https://paperxify.com/engineering-youtube-notes",
+  },
   keywords: [
     "engineering youtube notes",
     "youtube to notes ai",

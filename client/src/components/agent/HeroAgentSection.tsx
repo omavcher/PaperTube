@@ -217,8 +217,8 @@ export function HeroAgentSection({ user: initialUser, tokenInfo: initialTokenInf
     tokenInfo?.planName || 
     (isPro ? "Pro Plan" : "Free plan");
 
-  const targetHref = isPro ? "/profile" : (isLoggedIn ? "/pricing" : "/login");
-  const actionLabel = isPro ? "Manage" : (isLoggedIn ? "Upgrade" : "Upgrade");
+  const targetHref = isPro ? "/profile" : "/pricing";
+  const actionLabel = isPro ? "Manage" : "View Plans";
 
   return (
     <section className="relative w-full overflow-visible z-30 flex flex-col items-center justify-start pt-20 pb-12 lg:pt-8 lg:pb-16 font-sans select-none">
@@ -269,17 +269,27 @@ export function HeroAgentSection({ user: initialUser, tokenInfo: initialTokenInf
         </Link>
       </motion.div>
 
-      {/* ──── 2. DYNAMIC REAL-TIME GREETING HEADER ──── */}
+      {/* ──── 2. DYNAMIC REAL-TIME GREETING HEADER (Not H1 so primary SEO H1 stays focused) ──── */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28 }}
-        className="text-center mb-6 sm:mb-7 space-y-1"
+        className="text-center mb-6 sm:mb-7 space-y-1.5"
       >
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+        <p className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
           Hey <span className="text-red-400 capitalize">{userName || "there"}</span>,{" "}
           <span className="text-neutral-200 font-semibold">{greeting}</span>
-        </h1>
+        </p>
+        <p className="text-xs sm:text-sm text-neutral-400">
+          Turn YouTube lectures into AI study notes, PDFs, quizzes, flashcards &amp; essays — or explore{" "}
+          <Link href="/notes" className="text-neutral-200 underline underline-offset-4 hover:text-red-400 transition-colors">
+            free sample notes
+          </Link>{" "}
+          &amp;{" "}
+          <Link href="/pricing" className="text-neutral-200 underline underline-offset-4 hover:text-red-400 transition-colors">
+            Pro plans
+          </Link>.
+        </p>
       </motion.div>
 
       {/* ──── 3. CONNECTED TOOLS MINI BANNER & MAIN INPUT CONTAINER ──── */}

@@ -104,9 +104,22 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // ── Protected routes: never cache user-specific pages ───────────────────
+      // ── Protected / private routes: never index or cache user-specific pages ──
       {
-        source: "/(admin|profile|notes)/:path*",
+        source: "/(admin|profile|workspace|agent|auth|payment|api|code-solution|flashcards|yt-practice-test)/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+          {
+            key: "Cache-Control",
+            value: "private, no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/notes/:path*",
         headers: [
           {
             key: "Cache-Control",
